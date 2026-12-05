@@ -3,7 +3,7 @@
 Señalización de voz de Discordia: canales de voz de los servidores y llamadas privadas 1 a 1. El audio y el video
 no pasan por este servicio, los transporta **LiveKit** (un SFU de WebRTC): acá se decide quién entra, se firma su
 token, se mantiene quién está en cada llamada y se saca a quien ya no debe estar.
-Cómo encaja con el resto: [arquitectura del sistema](https://github.com/discordia-g12/org-docs/blob/main/docs/architecture/system_architecture.md).
+Cómo encaja con el resto: [arquitectura del sistema](https://github.com/discordia-g12/discordia-orchestrator/blob/develop/docs/ARQUITECTURA.md).
 
 ## Stack
 

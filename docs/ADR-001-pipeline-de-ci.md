@@ -11,7 +11,7 @@
 La consigna exige un CI que corra en cada push y bloquee el merge si fallan los tests, con cobertura mínima del
 70 % en los servicios backend, y recomienda análisis estático de seguridad (SAST). También exige CD desde `main`
 o por tags. El repo no tenía ningún workflow. El servicio se había migrado antes a TypeScript
-([ADR 0002 de la organización](https://github.com/discordia-g12/org-docs/blob/main/docs/architecture/decisions/0002-backend-technology-stack.md)).
+([ADR 0002 de la organización](https://github.com/discordia-g12/discordia-orchestrator/blob/develop/docs/adr/0002-backend-technology-stack.md)).
 
 ## Decisión
 - Tests con `node:test` (vía `tsx --test`) y cobertura con `c8`, con umbral del 85 %: mismo criterio que

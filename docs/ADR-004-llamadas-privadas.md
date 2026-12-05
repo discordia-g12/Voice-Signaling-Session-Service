@@ -15,7 +15,7 @@ llama se entera de cómo terminó. Condicionan el diseño:
 - `X-User-Id` puede ser un alias (login federado): el id canónico lo conoce Chat.
 
 La decisión entre servicios está en el
-[ADR 0015 de la organización](https://github.com/discordia-g12/org-docs/blob/main/docs/architecture/decisions/0015-llamadas-privadas.md).
+[ADR 0015 de la organización](https://github.com/discordia-g12/discordia-orchestrator/blob/develop/docs/adr/0015-llamadas-privadas.md).
 
 ## Decisión
 - **Una sala de LiveKit de 2 personas por llamada** (`call-<uuid>`). El token deja publicar micrófono, cámara y

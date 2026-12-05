@@ -9,7 +9,7 @@ justifique en un ADR, que se contemplen fallos transitorios (recomienda Retry co
 que `/readyz` verifique las dependencias críticas. Voice depende en forma sincrónica de:
 
 - **Server-Roles-Core:** decide si un usuario puede conectarse a un canal (join) o verlo (presencia).
-- **LiveKit** ([ADR 0007](https://github.com/discordia-g12/org-docs/blob/main/docs/architecture/decisions/0007-webrtc-voice-channel-topology.md)):
+- **LiveKit** ([ADR 0007](https://github.com/discordia-g12/discordia-orchestrator/blob/develop/docs/adr/0007-webrtc-voice-channel-topology.md)):
   transporta el audio; sin él no hay voz.
 
 La llamada a Server-Roles no tenía timeout, sus errores salían como `500` y `/readyz` solo miraba Redis.
@@ -27,7 +27,7 @@ La llamada a Server-Roles no tenía timeout, sus errores salían como `500` y `/
 - **Réplica local de permisos por eventos:** elimina la llamada, pero duplica la lógica de roles, overrides y
   bans, y exige eventos que no existían.
 - **Validar el permiso en el Gateway:** Kong solo valida el token; sumar lógica de dominio rompe la separación
-  de responsabilidades ([ADR 0005](https://github.com/discordia-g12/org-docs/blob/main/docs/architecture/decisions/0005-api-gateway-selection.md)).
+  de responsabilidades ([ADR 0005](https://github.com/discordia-g12/discordia-orchestrator/blob/develop/docs/adr/0005-api-gateway-selection.md)).
 - **Circuit Breaker:** con timeouts cortos y reintentos acotados el peor caso ya está limitado. Reconsiderar si
   aparecen más dependencias o los reintentos sobrecargan a Server-Roles durante una caída.
 - **Incluir Server-Roles en `/readyz`:** falla en cascada.
