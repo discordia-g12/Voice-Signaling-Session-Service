@@ -76,7 +76,7 @@ const notFound = () => new CallError(404, 'CALL_NOT_FOUND', 'Call not found');
 const notRinging = () => new CallError(409, 'CALL_NOT_RINGING', 'The call is not ringing');
 
 /**
- * Llamadas privadas 1 a 1 (historia #50, docs/ADR-04-Private-Calls.md). Voice es dueño del estado (voice-redis),
+ * Llamadas privadas 1 a 1 (historia #50, docs/ADR-004-llamadas-privadas.md). Voice es dueño del estado (voice-redis),
  * le pregunta a Chat si se puede llamar y avisa a los dos por el inbox de Chat. El audio va por una sala de
  * LiveKit de 2 personas (`call-<id>`).
  *
