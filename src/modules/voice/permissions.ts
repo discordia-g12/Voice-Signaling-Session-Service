@@ -31,7 +31,7 @@ const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 /**
  * Pregunta a Server-Roles si el usuario puede conectarse al canal de voz.
  *
- * Llamada sincrónica (ver docs/ADR-03-Synchronous-Dependencies.md): cada intento tiene timeout y
+ * Llamada sincrónica (ver docs/ADR-003-dependencias-sincronicas.md): cada intento tiene timeout y
  * las fallas transitorias (timeout, red, 5xx) se reintentan con backoff exponencial. 403 y 404 son
  * respuestas válidas y no se reintentan. Si se agotan los intentos tira
  * `PermissionServiceUnavailableError`.
