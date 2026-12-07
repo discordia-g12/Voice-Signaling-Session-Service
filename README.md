@@ -140,11 +140,14 @@ No publica eventos. Consume en la cola `voice_signaling_events`:
 |---|---|
 | `member.banned`, `member.kicked`, `member.left` (`server.events`) | Saca al usuario de las llamadas de ese servidor |
 | `server.suspended`, `server.deleted` (`server.events`) | Saca a todos de los canales de voz del servidor |
+| `role.permissions_updated`, `role.deleted`, `member.role_assigned`, `member.role_removed`, `role.channel_permissions_updated` (`server.events`) | Recalcula con `can-connect` lo que pueden publicar (micrófono, cámara, pantalla) quienes están en una llamada del servidor y se lo actualiza en la sala de LiveKit, que corta al instante lo que ya no está permitido. Si perdió el acceso al canal, lo saca de la llamada |
 | `server.unsuspended` (`server.events`) | Quita la marca de suspendido |
 | `user.suspended` (`user.events`) | Saca a la cuenta de su llamada, termina su llamada privada y cierra su WebSocket |
 | `user.reactivated` (`user.events`) | Le permite volver a entrar |
 
 Las marcas de bloqueo duran 24 h: si alguien entra con un token de LiveKit anterior, el webhook lo vuelve a sacar.
+
+Los permisos de publicación del token de `/join` valen solo al entrar: los cambios durante la llamada llegan por los eventos de arriba, y el cliente se entera con `ParticipantPermissionsChanged` de LiveKit.
 
 ## Deploy
 
