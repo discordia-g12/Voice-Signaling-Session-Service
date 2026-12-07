@@ -2,7 +2,7 @@
  * Cliente de los endpoints internos de Chat-Engine que usan las llamadas privadas (historia #50).
  * Red del nodo realtime, sin Kong: no se manda `X-User-Id` (Chat responde 404 si llega).
  *
- * Dependencia sincrónica (ver docs/ADR-03 y docs/ADR-04): timeout de 2 s por intento. Las lecturas
+ * Dependencia sincrónica (ver docs/ADR-003 y docs/ADR-004): timeout de 2 s por intento. Las lecturas
  * (`call-access`, `canonical`) se reintentan con backoff ante fallas transitorias; publicar en el inbox no,
  * porque Chat podría haberlo publicado aunque no llegue la respuesta y el evento saldría dos veces.
  */
