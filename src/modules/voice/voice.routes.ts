@@ -65,7 +65,7 @@ export default async function voiceRoutes(app: FastifyInstance) {
       });
       
       // Solo puede publicar lo que le permiten sus roles (hablar, cámara, pantalla); escuchar, siempre.
-      // Si le cambian los permisos durante la llamada, aplican al volver a entrar
+      // Si le cambian los permisos durante la llamada, se actualizan en la sala (permission-sync.ts)
       const permissions = publish ?? { canSpeak: true, canVideo: true, canScreenShare: true };
       const sources = publishSources(permissions);
       at.addGrant({

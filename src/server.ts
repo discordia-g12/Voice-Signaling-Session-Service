@@ -1,6 +1,6 @@
 import buildApp from './app';
 import { VoiceEventConsumer } from './modules/voice/events';
-import { handleMemberEvent } from './modules/voice/moderation';
+import { handleVoiceEvent } from './modules/voice/event-handler';
 
 const start = async (): Promise<void> => {
   const app = buildApp();
@@ -12,7 +12,7 @@ const start = async (): Promise<void> => {
   // No bloquea: si RabbitMQ (nodo infra) no está, Voice arranca igual y el consumidor reintenta solo.
   const rabbitmqUrl = process.env.RABBITMQ_URL;
   if (rabbitmqUrl) {
-    const consumer = new VoiceEventConsumer(handleMemberEvent(app), {
+    const consumer = new VoiceEventConsumer(handleVoiceEvent(app), {
       url: rabbitmqUrl,
       exchange: process.env.RABBITMQ_EXCHANGE,
       userExchange: process.env.RABBITMQ_USER_EXCHANGE,
