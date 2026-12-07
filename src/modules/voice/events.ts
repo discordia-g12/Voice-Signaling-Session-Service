@@ -1,5 +1,6 @@
 import type { Channel, ChannelModel, ConsumeMessage } from 'amqplib';
 import { ACCOUNT_EVENTS, MemberEvent, REMOVAL_EVENTS, SERVER_EVENTS } from './moderation';
+import { PERMISSION_EVENTS } from './permission-sync';
 
 const RECONNECT_BASE_MS = 1000;
 const RECONNECT_MAX_MS = 30_000;
@@ -30,8 +31,9 @@ export interface VoiceEventConsumerOptions {
 }
 
 /**
- * Consume los eventos member.banned / kicked / left de Server-Roles (exchange `server.events`) y
- * user.suspended / user.reactivated de Auth-User (exchange `user.events`), en la misma cola.
+ * Consume los eventos de Server-Roles (exchange `server.events`): member.banned / kicked / left, los del servidor y
+ * los de permisos (roles y permisos de canal), y user.suspended / user.reactivated de Auth-User (exchange
+ * `user.events`), en la misma cola.
  *
  * Igual que el consumidor del chat: no bloquea el arranque (RabbitMQ está en otro nodo), reintenta
  * para siempre con backoff exponencial y vuelve a conectar si la conexión se cae. La cola es propia
@@ -116,7 +118,7 @@ export class VoiceEventConsumer {
       await channel.assertExchange(opts.userExchange, 'topic', { durable: true });
       await channel.assertExchange(opts.exchange, 'topic', { durable: true });
       const q = await channel.assertQueue(opts.queue, { durable: true });
-      for (const routingKey of [...REMOVAL_EVENTS, ...SERVER_EVENTS]) {
+      for (const routingKey of [...REMOVAL_EVENTS, ...SERVER_EVENTS, ...PERMISSION_EVENTS]) {
         await channel.bindQueue(q.queue, opts.exchange, routingKey);
       }
       for (const routingKey of ACCOUNT_EVENTS) {
